@@ -1,0 +1,24 @@
+v1.1.0 - Focused revision
+December 2, 2026
+
+This 5-page revision keeps the original prescribed-length classification,
+constructive proof, sharp consequences and Laurent-polynomial corollary.
+The changes are limited to exposition and one worked example.
+
+Changes from the original GitHub manuscript:
+- Shortens the abstract and simplifies the explanation of additive lengths
+  and semiring atomicity.
+- Clarifies why coefficient mass one and a positive constant coefficient
+  force a factor in the parity-certificate proof to equal 1.
+- Adds an explicit four-atom representation at the upper endpoint:
+  3 + x + 2x^2 + x^4 = x + (1+x^2) + (1+x^2) + (1+x^4).
+- Shortens the ordinary/Laurent comparison and makes its scope explicit:
+  lengths at least two and at least two support exponents in the Laurent case.
+
+All eight original result statements are unchanged. Seven proof blocks are
+unchanged; the remaining proof has the local clarification described above.
+Attribution and acknowledgments are retained. No broader constant-one
+classification or additional computational supplement is included.
+The title-page date identifies version 1.1.0.
+
+Comparison baseline: 24dbf5ef09630f1427a5d73fbf261fd0da5bb6d6.

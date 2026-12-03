@@ -32,7 +32,7 @@
 \title[Prescribed Goldbach lengths]{Prescribed Goldbach Lengths in the Nonnegative Polynomial Semiring}
 \author{Shunyao Yan}
 \email{shunyaoyan2009@gmail.com}
-\date{Draft revised September 19, 2026}
+\date{Version 1.1.0 (focused revision), December 2, 2026}
 \subjclass[2020]{Primary 16Y60; Secondary 11P32}
 \keywords{Polynomial semiring, multiplicative atom, Goldbach theorem,
 additive representation, prescribed length, Laurent polynomial}
@@ -40,16 +40,13 @@ additive representation, prescribed length, Laurent polynomial}
 \begin{document}
 
 \begin{abstract}
-We determine the possible numbers of multiplicative atoms in additive
-decompositions of nonconstant polynomials $f\in\Nzero[x]$ with $f(0)\ge2$.
-Writing $f=a+bx+P(x)$ with $P\in x^2\Nzero[x]$, we prove that $f$ is a sum
-of exactly $k\ge2$ atoms if and only if $k\le a+b$ and
-$2k\le a+2b+P(1)$. The proof is constructive and uses elementary parity
-criteria. In particular, every such polynomial is a sum of at most two
-atoms; the only exceptions to a sum of exactly two are $2+x^r$ with
-$r\ge2$. We also record a prescribed-length corollary of Kaplan--Polo's
-Laurent two-atom theorem. Atomicity is always in the indicated semiring,
-not in $\Q[x]$.
+Let $f=a+bx+P\in\Nzero[x]$ be nonconstant, with $a\ge2$ and
+$P\in x^2\Nzero[x]$. We prove that $f$ is a sum of exactly $k\ge2$
+multiplicative atoms if and only if $k\le a+b$ and $2k\le a+2b+P(1)$.
+The proof constructs the summands using elementary parity criteria.
+Every such $f$ is a sum of two atoms except for $2+x^r$ with $r\ge2$,
+which is itself an atom. Pairing terms in a Laurent polynomial gives a
+prescribed-length corollary of Kaplan--Polo's two-atom theorem.
 \end{abstract}
 
 \maketitle
@@ -80,10 +77,9 @@ $\Nzero[x]$ is $1$. Write $\Atoms$ for its atoms and define
 \Lplus(f)=
 \left\{k\in\N: f=h_1+\cdots+h_k\text{ for some }h_1,\ldots,h_k\in\Atoms\right\}.
 \]
-Repeated summands and prime-constant atoms are permitted. These are
-\emph{additive} representation lengths, not multiplicative factorization
-lengths. Semiring atomicity is also distinct from rational irreducibility:
-$1+x^3$ is a semiring atom, although
+Summands may repeat, and prime integers may occur as atoms.
+The length counts summands in an \emph{additive} representation.
+For example, $1+x^3$ is an ordinary semiring atom, although
 $1+x^3=(1+x)(1-x+x^2)$ in $\Q[x]$.
 
 Our main result depends only on the constant coefficient, linear
@@ -151,8 +147,8 @@ Both $E(u)$ and $E(v)$ are positive integers. If $O(h)=1$, exactly one
 term in the second identity is one. After interchanging $u,v$, we have
 $O(u)=0$ and $E(u)=1$. Since $u(0)>0$, this forces $u=1$.
 If $E(h)=1$, the first identity forces $E(u)=E(v)=1$ and
-$O(u)O(v)=0$. A factor with no odd terms has exactly one even coefficient
-unit, necessarily at degree zero, and is therefore $1$.
+$O(u)O(v)=0$. A factor with no odd terms therefore has total coefficient sum one.
+Its positive constant coefficient forces it to be $1$.
 In either case $h$ is a nonunit, so it is an atom.
 \end{proof}
 
@@ -296,9 +292,17 @@ Formula~\eqref{eq:interval} follows directly from~\eqref{eq:capacity},
 and the assertion about length one follows from the definition.
 \end{proof}
 
-The proof is constructive: repeatedly remove $2$, $x$, or $1+x^r$
-according to the three cases, and finish with the explicit two-atom
-decomposition. No search for integer prime pairs is required.
+\begin{example}[Constructing a representation at the upper endpoint]
+For $f=3+x+2x^2+x^4$, we have $a=3$, $b=1$, and $m=3$.
+Both inequalities in~\eqref{eq:capacity} give $k\le4$.
+To construct four summands, first remove $x$ by Case~2.
+The remainder $3+2x^2+x^4$ falls under Case~3 for $k=3$.
+Remove $1+x^2$ and split the remainder $2+x^2+x^4$ to obtain
+\[
+ f=x+(1+x^2)+(1+x^2)+(1+x^4).
+\]
+The three binomials are atoms by Lemma~\ref{lem:rescale}.
+\end{example}
 
 \section{Sharp consequences in the ordinary semiring}
 
@@ -416,21 +420,11 @@ summands.
 \end{proof}
 
 \begin{remark}[Why localization changes the answer]
-For nonmonomial Laurent polynomials, the admissible representation
-lengths are characterized entirely by the coefficient mass through
-the inequality $2k\le\nu(F)$. In contrast, the ordinary polynomial
-semiring $\Nzero[x]$ exhibits a richer structure. Every atom other
-than $x$ contributes at least one unit to the constant coefficient,
-while each occurrence of $x$ contributes to the linear coefficient.
-This introduces the additional sharp constraint $k\le a+b$.
-Furthermore, since $x$ is an atom of mass one in $\Nzero[x]$
-but becomes a unit in the Laurent semiring, the corresponding
-weighted constraint in the ordinary setting is
-$2k\le f(1)+b$. Together, Theorem~\ref{thm:main} and
-Proposition~\ref{prop:laurent} provide a complete comparison
-of prescribed representation lengths in these two settings,
-identifying precisely how localization changes the additive
-structure of multiplicative atoms.
+For Laurent polynomials with at least two support exponents, the mass
+alone determines every admissible length $k\ge2$. In $\Nzero[x]$,
+the atom $x$ has mass one, so the corresponding inequality becomes
+$2k\le f(1)+b$. Every other ordinary atom contributes to the constant
+coefficient, which also forces $k\le a+b$.
 \end{remark}
 
 \section*{Acknowledgment}
